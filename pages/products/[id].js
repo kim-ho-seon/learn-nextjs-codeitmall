@@ -85,7 +85,13 @@ export default function Product() {
                 </table>
               </div>
             </section>
-            <SizeReviewList sizeReviews={sizeReviews} />
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>사이즈 추천</h2>
+              <SizeReviewList sizeReviews={sizeReviews ?? []} />
+            </section>
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>사이즈 추천하기</h2>
+            </section>
           </div>
         </div>
       </Container>
