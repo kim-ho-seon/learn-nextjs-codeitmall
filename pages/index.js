@@ -4,6 +4,7 @@ import {useEffect, useState} from "react";
 import axios from "@/lib/axios";
 import Header from "@/components/Header";
 import Container from "@/components/Container";
+import styles from "@/styles/Home.module.css";
 export default function Home() {
   const [products, setProducts] = useState([]);
 
@@ -22,7 +23,7 @@ export default function Home() {
       <Header />
       <Container>
         <SearchForm />
-        <ProductList products={products} />
+        <ProductList className={styles.productList} products={products} />
       </Container>
     </>
   );
