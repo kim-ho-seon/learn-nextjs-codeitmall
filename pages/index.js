@@ -2,6 +2,8 @@ import SearchForm from "@/components/SearchForm";
 import ProductList from "@/components/ProductList";
 import {useEffect, useState} from "react";
 import axios from "@/lib/axios";
+import Header from "@/components/Header";
+import Container from "@/components/Container";
 export default function Home() {
   const [products, setProducts] = useState([]);
 
@@ -17,9 +19,11 @@ export default function Home() {
 
   return (
     <>
-      <h1>CodeitMall</h1>
-      <SearchForm />
-      <ProductList products={products} />
+      <Header />
+      <Container>
+        <SearchForm />
+        <ProductList products={products} />
+      </Container>
     </>
   );
 }

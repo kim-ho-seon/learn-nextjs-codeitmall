@@ -2,6 +2,8 @@ import {useRouter} from "next/router";
 import {useEffect, useState} from "react";
 import axios from "@/lib/axios";
 import SizeReviewList from "@/components/SizeReviewList";
+import Header from "@/components/Header";
+import Container from "@/components/Container";
 
 export default function Product() {
   const [product, setProduct] = useState();
@@ -30,10 +32,13 @@ export default function Product() {
   if (!product) return null;
 
   return (
-    <div>
-      <h1>{product.name}</h1>
-      <img src={product.imgUrl} alt={product.name} />
-      <SizeReviewList sizeReviews={sizeReviews} />
-    </div>
+    <>
+      <Header />
+      <Container>
+        <h1>{product.name}</h1>
+        <img src={product.imgUrl} alt={product.name} />
+        <SizeReviewList sizeReviews={sizeReviews} />
+      </Container>
+    </>
   );
 }

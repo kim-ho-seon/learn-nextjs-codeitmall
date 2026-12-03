@@ -1,8 +1,10 @@
+import Header from "@/components/Header";
 import ProductList from "@/components/ProductList";
 import SearchForm from "@/components/SearchForm";
 import axios from "@/lib/axios";
 import {useRouter} from "next/router";
 import {useEffect, useState} from "react";
+import Container from "@/components/Container";
 
 export default function Search() {
   const [products, setProducts] = useState([]);
@@ -21,10 +23,12 @@ export default function Search() {
 
   return (
     <div>
-      <h1>Search Page</h1>
-      <SearchForm initialValue={q} />
-      <h2>{q} 검색 결과</h2>
-      <ProductList products={products} />
+      <Header />
+      <Container>
+        <SearchForm initialValue={q} />
+        <h2>{q} 검색 결과</h2>
+        <ProductList products={products} />
+      </Container>
     </div>
   );
 }
