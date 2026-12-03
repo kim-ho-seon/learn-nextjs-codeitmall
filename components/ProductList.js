@@ -1,9 +1,9 @@
 import Link from "next/link";
 import styles from "@/styles/ProductList.module.css";
 
-export default function ProductList({products = []}) {
+export default function ProductList({className = "", products}) {
   return (
-    <ul className={styles.productList}>
+    <ul className={`${styles.productList} ${className}`}>
       {products.map((product) => (
         <li key={product.id}>
           <Link className={styles.product} href={`/products/${product.id}`}>
