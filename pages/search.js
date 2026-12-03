@@ -5,6 +5,7 @@ import axios from "@/lib/axios";
 import {useRouter} from "next/router";
 import {useEffect, useState} from "react";
 import Container from "@/components/Container";
+import styles from "@/styles/Search.module.css";
 
 export default function Search() {
   const [products, setProducts] = useState([]);
@@ -26,8 +27,10 @@ export default function Search() {
       <Header />
       <Container>
         <SearchForm initialValue={q} />
-        <h2>{q} 검색 결과</h2>
-        <ProductList products={products} />
+        <h2 className={styles.title}>
+          <span className={styles.keyword}>{q}</span> 검색 결과
+        </h2>
+        <ProductList className={styles.productList} products={products} />
       </Container>
     </div>
   );
